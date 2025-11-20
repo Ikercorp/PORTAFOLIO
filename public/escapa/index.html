@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escapa del Payaso</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="config-panel">
+  <h1>🤡 Escapa del Payaso 🤡</h1>
+  <label for="enemyCount">Número de payasos:</label>
+  <input type="number" id="enemyCount" value="1" min="1" max="10">
+  <span id="enemyCountVal">1</span>
+
+  <label for="playerSpeed">Velocidad del jugador:</label>
+  <input type="range" id="playerSpeed" min="1" max="10" value="5">
+  <span id="playerSpeedVal">5</span>
+
+  <label for="enemySpeed">Velocidad del payaso:</label>
+  <input type="range" id="enemySpeed" min="1" max="10" value="3">
+  <span id="enemySpeedVal">3</span>
+
+  <label for="background">Fondo:</label>
+  <select id="background">
+    <option value="#0a1f44">Azul oscuro</option>
+    <option value="#222">Negro</option>
+    <option value="#330000">Rojo sangre</option>
+  </select>
+
+  <button id="startButton">Jugar</button>
+</div>
+
+<div id="game-area" class="hidden">
+  <div id="player"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

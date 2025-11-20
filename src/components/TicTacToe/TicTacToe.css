@@ -1,0 +1,52 @@
+.tic-tac-toe-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #0b0c1a; /* azul oscuro neon */
+  color: #00fff0;
+}
+
+h1 {
+  color: #00fff0;
+  text-shadow: 0 0 5px #00fff0, 0 0 10px #00fff0, 0 0 20px #00fff0;
+}
+
+.board-row {
+  display: flex;
+  justify-content: center;
+}
+
+.square {
+  background: rgba(0, 255, 240, 0.1);
+  border: 2px solid #00fff0;
+  width: 80px;
+  height: 80px;
+  margin: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #00fff0;
+  font-size: 2rem;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.square:hover {
+  background: rgba(0, 255, 240, 0.3);
+  box-shadow: 0 0 15px #00fff0, 0 0 30px #00fff0;
+}
+
+.icon {
+  width: 70px;
+  height: 70px;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  text-shadow: 0 0 5px #00fff0, 0 0 10px #00fff0;
+}

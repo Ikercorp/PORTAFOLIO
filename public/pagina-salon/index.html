@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel - Personas (Modo Oscuro)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --danger: #ff6b6b;
+    }
+    html,body { height:100%; background: linear-gradient(180deg, #081025 0%, var(--bg) 100%); color: #e6eef5; font-family: Inter, system-ui, Arial; }
+    .app-shell { min-height:100vh; padding: 28px; }
+    .brand { font-weight:700; letter-spacing:0.2px; color:var(--accent); }
+    .panel { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.04); border-radius:12px; padding:18px; box-shadow: 0 6px 18px rgba(2,6,23,0.6); }
+    .table-wrap { margin-top:16px; }
+    table thead th { background: rgba(255,255,255,0.03); color: #cfeff0; border-bottom:1px solid rgba(255,255,255,0.04); }
+    .muted { color: var(--muted); font-size:0.92rem; }
+    .floating-loader { position: fixed; top: 16px; right: 16px; z-index:1080; display:none; }
+    .empty-state { text-align:center; padding:28px 12px; color:var(--muted); }
+    .btn-accent { background: transparent; border: 1px solid var(--accent); color:var(--accent); }
+    .btn-accent:hover { background: rgba(45,212,191,0.06); }
+    .modal-header { background: rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .form-label { color:#cfeff0; }
+    .small-muted { color:var(--muted); font-size:0.85rem; }
+    @media (min-width: 992px) {
+      .panel { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell container-lg">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <div class="brand fs-4">Escuela · Personas</div>
+        <div class="muted small-muted">Administra registros — agregar, editar y eliminar</div>
+      </div>
+      <div>
+        <button id="nuevoBtn" class="btn btn-sm btn-accent me-2">
+          <i class="bi bi-plus-lg"></i> Nuevo
+        </button>
+        <button id="refreshBtn" class="btn btn-sm btn-outline-light">
+          <i class="bi bi-arrow-clockwise"></i> Actualizar
+        </button>
+      </div>
+    </div>
+    <div class="panel">
+      <div id="feedbackArea" aria-live="polite"></div>
+      <div id="tableContainer" class="table-wrap">
+        <div id="loadingLabel" class="muted">Cargando registros...</div>
+        <div id="emptyState" class="empty-state d-none">
+          <i class="bi bi-people fs-1" style="opacity:0.6"></i>
+          <div class="mt-2">Aún no hay personas registradas.</div>
+        </div>
+        <div class="table-responsive d-none" id="tableWrap">
+          <table id="dataGrid" class="table table-borderless align-middle text-white">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Sexo</th>
+                <th>Nacimiento</th>
+                <th>Rol</th>
+                <th class="text-center">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="gridBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="globalLoader" class="floating-loader">
+    <div class="spinner-border text-info" role="status"><span class="visually-hidden">Cargando...</span></div>
+  </div>
+  <div class="modal fade" id="personaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background:var(--card); color:inherit; border:none;">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Nuevo Persona</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="personaForm" class="needs-validation" novalidate>
+          <div class="modal-body">
+            <div id="formAlert" class="alert d-none" role="alert"></div>
+            <div class="mb-2">
+              <label class="form-label" for="inpNombre">Nombre</label>
+              <input id="inpNombre" name="nombre" class="form-control form-control-sm" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="inpApellido">Apellido</label>
+              <input id="inpApellido" name="apellido" class="form-control form-control-sm" required />
+            </div>
+            <div class="mb-2 d-flex gap-3">
+              <div>
+                <label class="form-label d-block">Sexo</label>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="sexo" id="sexM" value="m" required>
+                  <label class="form-check-label" for="sexM">M</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="sexo" id="sexF" value="f" required>
+                  <label class="form-check-label" for="sexF">F</label>
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <label class="form-label" for="inpFecha">Fecha Nacimiento</label>
+                <input id="inpFecha" name="fh_nac" type="date" class="form-control form-control-sm" required>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label" for="selRol">Rol</label>
+              <select id="selRol" name="id_rol" class="form-select form-select-sm" required>
+                <option value="">Seleccione...</option>
+                <option value="1">Alumno</option>
+                <option value="2">Profesor</option>
+                <option value="3">Administrador</option>
+                <option value="4">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+            <button id="submitPersona" type="submit" class="btn btn-accent btn-sm">
+              <span id="submitSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status"></span>
+              <span id="submitLabel">Guardar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="nuevo_script.js"></script>
+</body>
+</html>

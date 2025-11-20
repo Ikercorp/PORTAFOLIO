@@ -1,0 +1,135 @@
+/* ---- FONDO NEON ---- */
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url("https://i.imgur.com/9R4m8eA.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+/* ---- CONTENEDOR ---- */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---- MENU INICIAL ---- */
+.start-menu {
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+.start-title {
+  font-size: 38px;
+  color: #00ff88;
+  text-shadow: 0 0 18px #00ff88;
+  margin-bottom: 10px;
+  animation: matrixGlow 2s infinite alternate;
+}
+
+.start-sub {
+  color: #d0ffe4;
+  margin-bottom: 30px;
+}
+
+/* BOTÓN */
+.start-btn {
+  padding: 12px 28px;
+  background: #00ff99;
+  color: black;
+  border-radius: 10px;
+  border: none;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 18px #00ff99;
+  transition: 0.25s;
+}
+
+.start-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 30px #00ff99;
+}
+
+/* ---- CAMINO EN ZIG ZAG ---- */
+.road {
+  width: 10px;
+  margin: 100px auto;
+  min-height: 200vh;
+  position: relative;
+  background: #00ffaa;
+  box-shadow: 0 0 20px #00ffaa;
+  border-radius: 20px;
+  display: none; /* Oculto hasta presionar VAMOS */
+}
+
+/* Cuando se active */
+.road.show {
+  display: block;
+  animation: roadFade 1.2s ease;
+}
+
+/* ---- CARTELITOS NEON ---- */
+.sign {
+  position: absolute;
+  width: 180px;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #00ffee;
+  background: rgba(0, 0, 0, 0.75);
+  border: 2px solid #00eeff;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #00eaff;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.sign:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 28px #00f6ff;
+}
+
+/* ZIG ZAG */
+.sign-left {
+  left: -200px;
+}
+
+.sign-right {
+  left: 200px;
+}
+
+/* POSICIONES */
+.sign:nth-child(1) { top: 120px; }
+.sign:nth-child(2) { top: 350px; }
+.sign:nth-child(3) { top: 590px; }
+.sign:nth-child(4) { top: 820px; }
+
+/* ---- EFECTOS ---- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes roadFade {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes matrixGlow {
+  from { text-shadow: 0 0 10px #00ff99; }
+  to { text-shadow: 0 0 22px #00ffaa; }
+}
